@@ -1,8 +1,8 @@
 class Iph < Formula
   desc "Drive a real iPhone over Wi-Fi from the command-line"
   homepage "https://github.com/akleizor/iphone-pilot"
-  url "https://github.com/akleizor/iphone-pilot/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "229fe48ff6d44b78eeef980fc71def731c2239bc567424f23defdc0346703d2e"
+  url "https://github.com/akleizor/iphone-pilot/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "a2656fc4b81589ed8fca8e6e5d209574e698da4d4353dec5eb203f8566566414"
   license "Apache-2.0"
 
   depends_on "go" => :build
