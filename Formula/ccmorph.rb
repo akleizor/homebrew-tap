@@ -31,10 +31,8 @@ class Ccmorph < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/ccmorph --version")
-    # A session whose CCMORPH_LIB_DIR names a removed version is refused, not
-    # quietly run against another install.
-    assert_match "CCMORPH_LIB_DIR is set but is not an install's lib/",
-                 shell_output("CCMORPH_LIB_DIR=/nonexistent/lib #{bin}/ccmorph --version 2>&1", 1)
+    # a session started before an upgrade still names the removed version's library
+    assert_match version.to_s, shell_output("CCMORPH_LIB_DIR=/nonexistent/lib #{bin}/ccmorph --version")
     # The shim exits on its own once its --parent-pid (a short sleep) is gone.
     assert_match "shim :",
                  shell_output("sleep 2 & #{libexec}/libexec/ccmorph-core shim 0 http://127.0.0.1:9 --parent-pid=$!")
