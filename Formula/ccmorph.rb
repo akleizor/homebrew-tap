@@ -5,6 +5,12 @@ class Ccmorph < Formula
   sha256 "b5e3ef5595c56b2a1d3e33e3e38c34f02e72a77ab865444b89af1086a5a0c95b"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.5.48"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "498074d8f3b4cd72e744c6017b2af90b501767be02d10a3c6a29a2b0f39379f3"
+    sha256 cellar: :any,                 x86_64_linux: "fd62fdc47c4817a2c34efb7d5acfcdcfd175b0ef4263a9ffbe227e9d8de693aa"
+  end
+
   depends_on "go" => :build
 
   def install
