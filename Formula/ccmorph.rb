@@ -1,9 +1,14 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/archive/refs/tags/v0.5.50.tar.gz"
-  sha256 "ae65bc1e9fc221a8f62649090b93bf364a138bf45c5a69e59d7dddd2f8c249fc"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.5.50/ccmorph-v0.5.50.tar.gz"
+  sha256 "f8384a1110408870725bfad115b1bae0b8650d1beb2e443c30ea09ac6728d074"
   license "MIT"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.5.50"
@@ -18,7 +23,8 @@ class Ccmorph < Formula
            "./cmd/ccmorph-core"
     # ccmorph finds libexec/ and share/ beside each other; state stays in ~/.config/ccmorph.
     # No lib/ since 0.5.45: it is found from CCMORPH_LIB_DIR's parent, which needs only libexec/.
-    libexec.install "bin", "libexec", "share"
+    libexec.install "bin", "share"
+    (libexec/"libexec").install "libexec/ccmorph-core"
     # A session exports CCMORPH_LIB_DIR to its children; the opt path survives an upgrade,
     # a Cellar version path does not, and every running session's ccmorph would then fail.
     (bin/"ccmorph").write_env_script opt_libexec/"bin/ccmorph", CCMORPH_LIB_DIR: opt_libexec/"lib"
