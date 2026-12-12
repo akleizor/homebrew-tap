@@ -10,6 +10,12 @@ class Ccmorph < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "aa0ff48d4cce26add3cb1189edeb6149d156e9015a5affbfc8267e18bb8008fb"
+    sha256 cellar: :any,                 x86_64_linux: "340341748ebeea1f7b8056af546d1219e7dbfa9e529055f0701e155da50164ad"
+  end
+
   depends_on "go" => :build
 
   def install
