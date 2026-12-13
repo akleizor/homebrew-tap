@@ -1,19 +1,13 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.3/ccmorph-v0.6.3.tar.gz"
-  sha256 "63956ab76c43c00e3df3e298cd3f50b2af8ffbd71b442dad69554459e0458601"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.4/ccmorph-v0.6.4.tar.gz"
+  sha256 "f39e902089a15561c387b6640a2c493880b4602fcd81406aaa95b532978d2919"
   license "MIT"
 
   livecheck do
     url :stable
     strategy :github_latest
-  end
-
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "aa0ff48d4cce26add3cb1189edeb6149d156e9015a5affbfc8267e18bb8008fb"
-    sha256 cellar: :any,                 x86_64_linux: "340341748ebeea1f7b8056af546d1219e7dbfa9e529055f0701e155da50164ad"
   end
 
   depends_on "go" => :build
@@ -23,7 +17,8 @@ class Ccmorph < Formula
            "./cmd/ccmorph-core"
     # ccmorph finds libexec/ and share/ beside each other; state stays in ~/.config/ccmorph.
     # No lib/ since 0.5.45: it is found from CCMORPH_LIB_DIR's parent, which needs only libexec/.
-    libexec.install "bin", "share"
+    # addons/ stays opt-in under libexec/ (never linked into bin/ unless its install.sh is run).
+    libexec.install "bin", "share", "addons"
     (libexec/"libexec").install "libexec/ccmorph-core"
     # A session exports CCMORPH_LIB_DIR to its children; the opt path survives an upgrade,
     # a Cellar version path does not, and every running session's ccmorph would then fail.
@@ -50,5 +45,8 @@ class Ccmorph < Formula
                  shell_output("sleep 2 & #{libexec}/libexec/ccmorph-core shim 0 http://127.0.0.1:9 --parent-pid=$!")
     # Launch runs ccmorph-core; a missing or unrunnable binary fails here.
     assert_match "usage: ccmorph-core", shell_output("#{libexec}/libexec/ccmorph-core 2>&1", 2)
+    # Opt-in Remote Control add-on is staged under libexec/addons/.
+    assert_predicate libexec/"addons/remote-control/ccmorph-rc-hosts", :executable?
+    assert_predicate libexec/"addons/remote-control/ccmorph-rc", :executable?
   end
 end
