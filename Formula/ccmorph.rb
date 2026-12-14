@@ -1,8 +1,8 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.21/ccmorph-v0.6.21.tar.gz"
-  sha256 "0a4854c8239ecf4e203fc0dd44c67f563f807b3b5e356499b9c4991f10d8c141"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.22/ccmorph-v0.6.22.tar.gz"
+  sha256 "14782927d13142d190292376f636a754e666b0a611f28004e0d2365f47b3f96e"
   license "MIT"
 
   livecheck do
