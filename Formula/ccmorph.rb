@@ -1,19 +1,13 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.28/ccmorph-v0.6.28.tar.gz"
-  sha256 "d1c4d5c873af735046f7c851c528e10ccdcd917660234bca03d155bf136c9fb6"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.29/ccmorph-v0.6.29.tar.gz"
+  sha256 "eafbe7de10ba2b721a08356dd4d81e256f29db5a6fc80c6594b8cb6629fd6307"
   license "MIT"
 
   livecheck do
     url :stable
     strategy :github_latest
-  end
-
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.28"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "4b084e112c34cbf3bf160fb352c6de71f7f316ad0b2dd93ffc4dde3f54170559"
-    sha256 cellar: :any,                 x86_64_linux: "1280ac3a94479f41f0e796e9f012a65768f86e766a276fb06cfe1399d92e6c79"
   end
 
   depends_on "go" => :build
