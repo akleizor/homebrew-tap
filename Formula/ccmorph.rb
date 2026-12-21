@@ -1,8 +1,8 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.49/ccmorph-v0.6.49.tar.gz"
-  sha256 "29b529e8898de6d58f87620c414587e7f9b04776e25818f3595efe1b3ca50c0f"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.50/ccmorph-v0.6.50.tar.gz"
+  sha256 "3250b55c28802ec0fb2164bf8bddf372d1cf846dc59e1b83a1f57e6d7ef0f449"
   license "MIT"
 
   livecheck do
@@ -10,22 +10,19 @@ class Ccmorph < Formula
     strategy :github_latest
   end
 
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.49"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "c702ffc0de230b8308ff13ddfe092de4ea45a9b8f9fde9fa2340d2f5dba5a9f9"
-    sha256 cellar: :any,                 x86_64_linux: "cd126d373585cde654ff2da627363357dfb408be753f04c16730cd7b7c55e4dd"
-  end
-
   depends_on "go" => :build
 
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w", output: buildpath/"libexec/ccmorph-core"),
            "./cmd/ccmorph-core"
+    system "go", "build",
+           *std_go_args(ldflags: "-s -w -X main.version=#{version}", output: buildpath/"libexec/ccmorph-driver-agy"),
+           "./cmd/ccmorph-driver-agy"
     # ccmorph finds libexec/ and share/ beside each other; state stays in ~/.config/ccmorph.
     # No lib/ since 0.5.45: it is found from CCMORPH_LIB_DIR's parent, which needs only libexec/.
     # addons/ stays opt-in under libexec/ (never linked into bin/ unless its install.sh is run).
     libexec.install "bin", "share", "addons"
-    (libexec/"libexec").install "libexec/ccmorph-core"
+    (libexec/"libexec").install "libexec/ccmorph-core", "libexec/ccmorph-driver-agy"
     # Hard-link bin/ccmorph to libexec/ccmorph-core so macOS proc_name() / tmux reports
     # "ccmorph" instead of "ccmorph-core" while preserving libexec/ccmorph-core (#1509).
     rm libexec/"bin/ccmorph"
@@ -61,5 +58,8 @@ class Ccmorph < Formula
     # Opt-in Remote Control add-on is staged under libexec/addons/.
     assert_predicate libexec/"addons/remote-control/ccmorph-rc-hosts", :executable?
     assert_predicate libexec/"addons/remote-control/ccmorph-rc", :executable?
+    # Bundled external drivers live beside ccmorph-core under libexec/ and share/drivers/.
+    assert_match version.to_s, shell_output("#{libexec}/libexec/ccmorph-driver-agy --version")
+    assert_path_exists libexec/"share/drivers/agy.json"
   end
 end
