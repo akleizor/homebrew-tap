@@ -49,9 +49,11 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "pull_request=$INPUT_PR" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$INPUT_SHA" >> "$GITHUB_OUTPUT"
+            {
+              echo "ready=true"
+              echo "pull_request=$INPUT_PR"
+              echo "head_sha=$INPUT_SHA"
+            } >> "$GITHUB_OUTPUT"
             exit 0
           fi
           bottles=$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/artifacts" \
@@ -73,9 +75,11 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "pull_request=$pr" >> "$GITHUB_OUTPUT"
-          echo "head_sha=$RUN_SHA" >> "$GITHUB_OUTPUT"
+          {
+            echo "ready=true"
+            echo "pull_request=$pr"
+            echo "head_sha=$RUN_SHA"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Homebrew
         if: steps.resolve.outputs.ready == 'true'
