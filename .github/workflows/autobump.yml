@@ -8,8 +8,9 @@ on:
     paths:
       - .github/workflows/autobump.yml
   schedule:
-    # Every day at 3:0 UTC
-    - cron: 0 3 * * *
+    # Poll every 30 minutes so newly published releases open a tap PR promptly
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
 
 permissions: {}
 
@@ -20,7 +21,9 @@ defaults:
 jobs:
   autobump:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -34,8 +37,25 @@ jobs:
 
       - name: Bump formulae
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN || secrets.GITHUB_TOKEN }}
           HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
           HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: brew bump --no-fork --open-pr --formulae --bump-synced --tap="$TAP_NAME"
+
+      - name: Dispatch brew test-bot for bot-authored PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          # PRs opened with GITHUB_TOKEN do not trigger on: pull_request; dispatch tests.yml
+          # on the PR branch whenever its head SHA has no brew test-bot run yet.
+          gh pr list --repo "$REPO" --state open --json number,headRefName,headRefOid,author \
+            | jq -r '.[] | select(.author.login == "app/github-actions" or .author.login == "github-actions") | "\(.number)\t\(.headRefName)\t\(.headRefOid)"' \
+            | while IFS=$'\t' read -r pr branch sha; do
+                [ -n "$pr" ] || continue
+                existing=$(gh api "repos/${REPO}/actions/workflows/tests.yml/runs?head_sha=${sha}&per_page=1" --jq '.total_count')
+                if [ "$existing" = "0" ]; then
+                  gh workflow run tests.yml --repo "$REPO" --ref "$branch"
+                fi
+              done
