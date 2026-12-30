@@ -5,6 +5,11 @@ class Mac < Formula
   sha256 "e61799469355e69ebdd0bfdfa82490fc5e306e332ac7493fcd21cc1c0471a059"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/mac-0.6.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "ad3f73c702b90171f3bf77bfd77301679870d2f99b7f254b3f5bc38b79538036"
+  end
+
   depends_on :macos
   depends_on "node"
 
