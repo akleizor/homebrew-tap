@@ -5,6 +5,11 @@ class Macpilot < Formula
   sha256 "2e358d74b3d76559706fce7c0ca8fcc9db5b12add82835123c17f41eedc16d0d"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/macpilot-0.8.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "bd145dec6cfe36582de1a7be964b7d386fd1a987e03474896e403f9515e17504"
+  end
+
   depends_on :macos
   depends_on "node"
 
