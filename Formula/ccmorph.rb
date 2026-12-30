@@ -1,8 +1,8 @@
 class Ccmorph < Formula
   desc "Every Claude Code account, API key and gateway behind one command"
   homepage "https://github.com/akleizor/ccmorph"
-  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.76/ccmorph-v0.6.76.tar.gz"
-  sha256 "dfded75de5f85b566c363de23c795304b57eb17373dff66c39a6f2aba3242ec2"
+  url "https://github.com/akleizor/ccmorph/releases/download/v0.6.78/ccmorph-v0.6.78.tar.gz"
+  sha256 "024850d273e56a2774e7b0596a859c091b667acea6d44934606294d2fb01a0ef"
   license "MIT"
 
   livecheck do
@@ -10,29 +10,20 @@ class Ccmorph < Formula
     strategy :github_latest
   end
 
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.76"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "eaa765c598f34b907c4fd672a26b54f3e6395f9de8843b4ea348a06eb68a2257"
-    sha256 cellar: :any,                 x86_64_linux: "e58b2928a8594fa385a7ba03ca208466b9ebc1a45d9866adf7dbd9885bf16544"
-  end
-
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w", output: buildpath/"libexec/ccmorph-core"),
-           "./cmd/ccmorph-core"
+    system "go", "build", *std_go_args(ldflags: "-s -w", output: buildpath/"bin/ccmorph"),
+           "./cmd/ccmorph"
     system "go", "build",
            *std_go_args(ldflags: "-s -w -X main.version=#{version}", output: buildpath/"libexec/ccmorph-driver-agy"),
            "./cmd/ccmorph-driver-agy"
-    # ccmorph finds libexec/ and share/ beside each other; state stays in ~/.config/ccmorph.
-    # No lib/ since 0.5.45: it is found from CCMORPH_LIB_DIR's parent, which needs only libexec/.
+    # ccmorph finds bin/, libexec/, and share/ beside each other; state stays in ~/.config/ccmorph.
+    # No lib/ since 0.5.45: it is found from CCMORPH_LIB_DIR's parent.
     # addons/ stays opt-in under libexec/ (never linked into bin/ unless its install.sh is run).
-    libexec.install "bin", "share", "addons"
-    (libexec/"libexec").install "libexec/ccmorph-core", "libexec/ccmorph-driver-agy"
-    # Hard-link bin/ccmorph to libexec/ccmorph-core so macOS proc_name() / tmux reports
-    # "ccmorph" instead of "ccmorph-core" while preserving libexec/ccmorph-core (#1509).
-    rm libexec/"bin/ccmorph"
-    ln libexec/"libexec/ccmorph-core", libexec/"bin/ccmorph"
+    libexec.install "share", "addons"
+    (libexec/"bin").install "bin/ccmorph"
+    (libexec/"libexec").install "libexec/ccmorph-driver-agy"
     # A session exports CCMORPH_LIB_DIR to its children; the opt path survives an upgrade,
     # a Cellar version path does not, and every running session's ccmorph would then fail.
     (bin/"ccmorph").write_env_script opt_libexec/"bin/ccmorph", CCMORPH_LIB_DIR: opt_libexec/"lib"
@@ -53,18 +44,17 @@ class Ccmorph < Formula
     assert_match version.to_s, shell_output("#{bin}/ccmorph --version")
     # a session started before an upgrade still names the removed version's library
     assert_match version.to_s, shell_output("CCMORPH_LIB_DIR=/nonexistent/lib #{bin}/ccmorph --version")
-    # bin/ccmorph stays hard-linked to libexec/ccmorph-core for tmux/proc_name parity (#1509).
+    # bin/ccmorph is the compiled binary directly for native tmux/proc_name parity.
     refute_predicate libexec/"bin/ccmorph", :symlink?
-    assert_equal (libexec/"bin/ccmorph").stat.ino, (libexec/"libexec/ccmorph-core").stat.ino
     # The shim exits on its own once its --parent-pid (a short sleep) is gone.
     assert_match "shim :",
-                 shell_output("sleep 2 & #{libexec}/libexec/ccmorph-core shim 0 http://127.0.0.1:9 --parent-pid=$!")
-    # Launch runs ccmorph-core; a missing or unrunnable binary fails here.
-    assert_match "usage: ccmorph-core", shell_output("#{libexec}/libexec/ccmorph-core 2>&1", 2)
+                 shell_output("sleep 2 & #{libexec}/bin/ccmorph --internal shim 0 http://127.0.0.1:9 --parent-pid=$!")
+    # Internal multi-call dispatch uses --internal <cmd>.
+    assert_match "usage: ccmorph --internal", shell_output("#{libexec}/bin/ccmorph --internal 2>&1", 2)
     # Opt-in Remote Control add-on is staged under libexec/addons/.
     assert_predicate libexec/"addons/remote-control/ccmorph-rc-hosts", :executable?
     assert_predicate libexec/"addons/remote-control/ccmorph-rc", :executable?
-    # Bundled external drivers live beside ccmorph-core under libexec/ and share/drivers/.
+    # Bundled external drivers live under libexec/libexec/ and share/drivers/.
     assert_match version.to_s, shell_output("#{libexec}/libexec/ccmorph-driver-agy --version")
     assert_path_exists libexec/"share/drivers/agy.json"
   end
