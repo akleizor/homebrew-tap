@@ -6,8 +6,8 @@ class Mac < Formula
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/mac-0.5.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "b52e636c9f940d62e4926e802730cbf62bf27481f455ba3405c4769b84893018"
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/mac-0.6.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "47015d7ed9856860dfd3ce5b014bb19e70b5cb9db2b5be3a7fd400c215dfe0bf"
   end
 
   depends_on :macos
