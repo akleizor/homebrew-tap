@@ -1,8 +1,8 @@
 class Mac < Formula
   desc "Operate macOS apps through Accessibility from the command-line"
   homepage "https://github.com/akleizor/mac-pilot"
-  url "https://github.com/akleizor/mac-pilot/archive/refs/tags/v0.4.3.tar.gz"
-  sha256 "3e1072cb17d27b844c44ac13064853f3da9b502b159c608bab9579b99c93f1c6"
+  url "https://github.com/akleizor/mac-pilot/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "121e49e3385dfd3f1d89b44de7f9a3e85ac7ea3c8b67903fb9292c3695438010"
   license "Apache-2.0"
 
   depends_on :macos
