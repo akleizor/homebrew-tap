@@ -5,6 +5,11 @@ class Iph < Formula
   sha256 "1c3fcf60be46a111a41be20e373ece988f1eb4e4199d8c9a25e687528dc1bcd9"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/iph-0.2.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "37c180be44aae440dcc77cb367d17a8dcd5d0430370bb76f3bf3a08d7a60b823"
+  end
+
   depends_on "go" => :build
   depends_on arch: :arm64
   depends_on :macos
