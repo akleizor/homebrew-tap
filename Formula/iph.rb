@@ -1,14 +1,10 @@
 class Iph < Formula
   desc "Drive a real iPhone over Wi-Fi from the command-line"
   homepage "https://github.com/akleizor/iphone-pilot"
-  url "https://github.com/akleizor/iphone-pilot/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "1f6c6923f21fe7e902c845bf222cd487886579afcfcd36ef4bc480bda54472ad"
+  url "https://github.com/akleizor/iphone-pilot/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "322a081eee46ae36e546e7cd14b84d006dff97f16d2f60ad09ce887f65aec9ef"
   license "Apache-2.0"
 
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/iph-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "7503321c98185105028a8f1262c3545399cdf029d13d4796aa6b72ecc9db04bd"
-  end
 
   depends_on "go" => :build
   depends_on arch: :arm64
