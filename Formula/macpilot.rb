@@ -1,14 +1,9 @@
 class Macpilot < Formula
   desc "Operate macOS apps through Accessibility from the command-line"
   homepage "https://github.com/akleizor/macpilot"
-  url "https://github.com/akleizor/macpilot/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "5fceeadd6ffc60c12470efad665c0a10a8a8fd886516406baf78b36b3dd2b11b"
+  url "https://github.com/akleizor/macpilot/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "5deb1e960b7309e784dc6eb8349edefc018181433d5de07bf3b8ba8cd4f2e7e9"
   license "Apache-2.0"
-
-  bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/macpilot-0.8.1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "6e54643b4e95b139462b94cb3b7e4c403d65c3f3ba67223d46e6888d8d4fc13f"
-  end
 
   depends_on :macos
   depends_on "node"
