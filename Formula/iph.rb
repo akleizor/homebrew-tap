@@ -5,7 +5,6 @@ class Iph < Formula
   sha256 "322a081eee46ae36e546e7cd14b84d006dff97f16d2f60ad09ce887f65aec9ef"
   license "Apache-2.0"
 
-
   depends_on "go" => :build
   depends_on arch: :arm64
   depends_on :macos
