@@ -11,9 +11,9 @@ class Ccmorph < Formula
   end
 
   bottle do
-    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.80"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "dac0abf7524f310fdd2b178253a137a8b278d745ad29d64db66533276056d3ea"
-    sha256 cellar: :any,                 x86_64_linux: "0f3150df7b0ffb5422ae5201973bc8ea537615d5d1a1aa0b45bffc0894a1cbae"
+    root_url "https://github.com/akleizor/homebrew-tap/releases/download/ccmorph-0.6.81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "7442e80812d251a2050fc195de87339bf35f5c684abd71adb938b927a1e35ebe"
+    sha256 cellar: :any,                 x86_64_linux: "65d0b23df919c1d55fdb664c09faedbc5f3fb761982505cfa661a433e3a81f7b"
   end
 
   depends_on "go" => :build
